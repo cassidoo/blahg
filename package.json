@@ -1,6 +1,6 @@
 {
 	"name": "@cassidoo/blahg",
-	"version": "0.0.6",
+	"version": "0.1.0",
 	"private": true,
 	"scripts": {
 		"dev": "npx tinacms dev -c \"astro dev\"",
@@ -13,7 +13,7 @@
 		"@astrojs/rss": "^4.0.19",
 		"@astrojs/sitemap": "^3.7.6",
 		"@tinacms/cli": "^4.0.5",
-		"astro": "^7.4.13",
+		"astro": "^7.4.14",
 		"prettier": "^3.9.1",
 		"prettier-plugin-astro": "^0.14.1"
 	},
