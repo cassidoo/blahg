@@ -31,6 +31,15 @@ After this, you can add your content to `posts/` with Markdown files, or with Ti
 
 And finally, please ping me (via social media, or in a GitHub Issue, or whatever) if you use this template! I would love to see your writing and subscribe to your RSS feed!
 
+### Content layout
+
+Add these classes to any elements in your posts/layout to widen them/break out of the main content container:
+
+- `.breakout` widens an element to the breakout column.
+- `.full` widens an element to the full page width.
+
+These elements are pre-widened when they appear inside `main`, `article`, or `.blog-post`: code blocks, standalone images, figures, embeds, tables, and blockquotes. At 650px and below, media and code go edge-to-edge while blockquotes stay in the content column. See `src/style/grid.css` to tweak which elements you'd like to add or remove from this list!
+
 ## Run it yourself
 
 All commands are run from the root of the project, from a terminal:
@@ -54,5 +63,9 @@ TINASEARCH=<from tina.io>
 If you get a remote GraphQL schema error, chances are you need to update TinaCMS, [details here](https://tina.io/docs/introduction/faq#how-do-i-resolve-the-local-graphql-schema-doesnt-match-the-remote-graphql-schema-errors)!
 
 Note: if you want to edit your RSS feed styles (in `public/rss-styles.xsl`), that does _not_ have hot reloading, so you will have to refresh the page with every change. It seems hard-coded, but that's how XSL styles work (you'll see)!
+
+## Share this theme
+
+You can share this repository link _or_ share [the official Astro theme page](https://astro.build/themes/details/cassidys-blog-template/)!
 
 **Have fun!**

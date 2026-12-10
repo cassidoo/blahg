@@ -1,0 +1,74 @@
+html,
+body {
+	max-width: none;
+	padding-inline: 0;
+}
+
+html {
+	--content-width: 65rch;
+	--breakout-width: 78rch;
+	--gutter: 2.5rem;
+	--wing: minmax(0, calc((var(--breakout-width) - var(--content-width)) / 2));
+	container-type: inline-size;
+	display: grid;
+	grid-template-columns:
+		[full-start] minmax(var(--gutter), 1fr)
+		[breakout-start] var(--wing)
+		[content-start] min(var(--content-width), 100% - 2 * var(--gutter))
+		[content-end] var(--wing)
+		[breakout-end] minmax(var(--gutter), 1fr) [full-end];
+}
+
+body {
+	grid-column: content;
+	margin-inline: 0;
+	min-inline-size: 0;
+	--breakout: min(var(--breakout-width), 100cqi - 2 * var(--gutter));
+}
+
+.breakout,
+.full,
+:where(main, article, .blog-post)
+	> :is(
+		pre,
+		img,
+		video,
+		iframe,
+		figure,
+		table,
+		blockquote,
+		p:has(> img, > a > img)
+	) {
+	--panel-width: var(--breakout);
+	--panel-margin: calc((100% - var(--panel-width)) / 2);
+	box-sizing: border-box;
+	margin-inline: var(--panel-margin);
+
+	&:not(img) {
+		inline-size: var(--panel-width);
+	}
+	&:where(img) {
+		max-inline-size: var(--panel-width);
+		translate: calc((var(--panel-width) - 100%) / 2);
+	}
+	&:where(figure, p:has(img)) {
+		text-align: center;
+	}
+
+	@media (max-width: 650px) {
+		--panel-width: 100cqi;
+		&:where(blockquote) {
+			--panel-width: 100%;
+		}
+	}
+	&.breakout {
+		--panel-width: var(--breakout);
+	}
+	&.full {
+		--panel-width: 100cqi;
+	}
+}
+
+nav {
+	z-index: 1;
+}
